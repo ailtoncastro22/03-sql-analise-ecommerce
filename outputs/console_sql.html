@@ -233,7 +233,7 @@ function rodar() {
     const ms = performance.now() - t0;
     if (!res.length) { $("#status").textContent = `Executado em ${nf(ms, 0)} ms (sem linhas retornadas)`; $("#resultado").innerHTML = ""; $("#cartao-grafico").hidden = true; ultimo = null; return; }
     ultimo = res.at(-1);
-    $("#status").textContent = `${nf(ultimo.values.length)} linhas em ${nf(ms, 0)} ms`;
+    $("#status").textContent = `${nf(ultimo.values.length)} linha${ultimo.values.length === 1 ? "" : "s"} em ${nf(ms, 0)} ms`;
     const linhas = ultimo.values.map((v) => Object.fromEntries(ultimo.columns.map((c, i) => [c, v[i]])));
     const num = ultimo.columns.map((c, i) => ultimo.values.length > 0 && ultimo.values.every((v) => v[i] == null || typeof v[i] === "number"));
     $("#resultado")._estado = null;
