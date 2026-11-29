@@ -4,6 +4,11 @@ Banco relacional de um e-commerce fictício (**2.000 clientes, 5.685 pedidos, 11
 
 ![Receita mensal](outputs/receita_mensal.png)
 
+## 🖥️ Demo interativa
+**[Abrir a demo →](https://ailtoncastro22.github.io/demos/sql_ecommerce.html)**: console SQL que roda o banco inteiro no navegador (SQLite em WebAssembly), com as 7 consultas, desafios e gráfico automático.
+
+Para gerar localmente: `python src/console_sql.py` cria [`outputs/console_sql.html`](outputs/console_sql.html), um HTML autocontido que abre direto no navegador.
+
 ## 🗄️ Modelo de dados
 ```mermaid
 erDiagram
