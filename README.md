@@ -1,5 +1,7 @@
 # 🛒 Análise de E-commerce com SQL
 
+🇧🇷 Português · [🇺🇸 English](README.en.md)
+
 Banco relacional de um e-commerce fictício (**2.000 clientes, 5.685 pedidos, 11 mil itens**) e uma série de consultas SQL que respondem perguntas reais de negócio — de KPIs básicos a **segmentação RFM** e **análise de cesta**.
 
 ![Receita mensal](outputs/receita_mensal.png)
