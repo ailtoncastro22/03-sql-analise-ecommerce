@@ -7,6 +7,8 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import pandas as pd
 
+import estilo
+
 BASE = Path(__file__).resolve().parents[1]
 DB = BASE / "data" / "ecommerce.db"
 SQL = BASE / "sql" / "consultas.sql"
@@ -51,13 +53,18 @@ def main() -> None:
     (OUT / "resultados.md").write_text("\n".join(partes) + "\n", encoding="utf-8")
 
     mensal = next(df for t, df in resultados.items() if t.startswith("2."))
+    estilo.aplicar()
     fig, ax = plt.subplots(figsize=(11, 5))
-    ax.bar(mensal.mes, mensal.receita / 1e3, color="#7c3aed")
-    ax.set_title("Receita mensal de pedidos entregues (R$ mil)", loc="left")
-    ax.tick_params(axis="x", rotation=60)
-    ax.spines[["top", "right"]].set_visible(False)
-    ax.grid(axis="y", alpha=0.3)
-    fig.tight_layout()
+    datas = pd.to_datetime(mensal.mes)
+    ax.bar(range(len(mensal)), mensal.receita, color=estilo.AZUL, width=0.75)
+    rotulos = [f"{estilo.MESES[d.month - 1]}\n{d.year}" if d.month == 1 else estilo.MESES[d.month - 1] for d in datas]
+    ax.set_xticks(range(len(mensal)), rotulos, fontsize=8.5)
+    ax.grid(axis="x", visible=False)
+    ax.yaxis.set_major_formatter(estilo.fmt_reais("mil"))
+    ax.set_title("Receita mensal de pedidos entregues")
+    ultimo, ano_antes = mensal.receita.iloc[-1], mensal.receita.iloc[-13]
+    ax.annotate(f"+{estilo.numero(100 * (ultimo / ano_antes - 1))}% em 12 meses", (len(mensal) - 1, ultimo),
+                xytext=(-10, 12), textcoords="offset points", ha="right", fontsize=9.5, fontweight="bold", color=estilo.TINTA)
     fig.savefig(OUT / "receita_mensal.png", dpi=150)
     con.close()
 
