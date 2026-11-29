@@ -7,7 +7,7 @@ Relational database of a fictitious e-commerce store (**2,000 customers, 5,685 o
 ![Monthly revenue](outputs/receita_mensal.png)
 
 ## 🖥️ Interactive demo
-**[Open the demo →](https://ailtoncastro22.github.io/demos/sql_ecommerce.html)** (interface in Portuguese): a SQL console that runs the whole database in the browser (SQLite in WebAssembly), with the 7 queries, challenges and automatic charts.
+**[Open the demo →](https://ailtoncastro22.github.io/demos/sql_ecommerce.html?lang=en)** (in English, with a PT/EN switch): a SQL console that runs the whole database in the browser (SQLite in WebAssembly), with the 7 queries, challenges and automatic charts.
 
 To build it locally: `python src/console_sql.py` creates [`outputs/console_sql.html`](outputs/console_sql.html), a self-contained HTML file that opens straight in the browser.
 
